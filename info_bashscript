@@ -1,0 +1,70 @@
+#!/bin/bash
+
+##################################
+#          Server info		 #
+#				 #
+##################################
+# Function to display OS release information
+get_os_release() {
+    echo "Operating System Release Information:"
+    cat /etc/os-release
+    echo "-----------------------------------"
+}
+
+# Function to list all users on the system
+list_users() {
+    echo "List of Users on the System:"
+    cut -d: -f1 /etc/passwd
+    echo "----------------------------"
+}
+
+# Function to display files in the home directory of each user
+home_dir_contents() {
+    echo "Files in Home Directory of Each User:"
+    for user in $(cut -d: -f1 /etc/passwd); do
+        home_dir="/home/$user"
+        if [ -d "$home_dir" ]; then
+            echo "User: $user"
+            ls -al "$home_dir"
+            echo "------------------------"
+        fi
+    done
+}
+
+# Function to
+list_cronjobs() {
+    echo "List of cronjobs on the System:"
+    if ! crontab -l; then
+        echo "Error: Unable to list cronjobs."
+    fi
+    echo "----------------------------"
+}
+
+
+
+# Function to
+#list_files_in_root_dir() {
+#    echo "List of files on the System:"
+#    ls -lh /
+#    if ! ls -lh /; then
+#        echo "Error: Unable to list."
+#    fi
+#    echo "----------------------------"
+#}
+
+
+# Function to list files in the root directory
+list_files_in_root_dir() {
+    echo "List of files in the root directory:"
+    if ! ls -lh /; then
+        echo "Error: Unable to list files in the root directory."
+    fi
+    echo "----------------------------"
+}
+
+
+
+# Main script execution
+#get_os_release
+#list_users
+#home_dir_contents
