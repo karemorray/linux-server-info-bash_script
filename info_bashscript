@@ -1,9 +1,10 @@
 #!/bin/bash
-set -e
-##################################
-#          Server info		     #
-#				                 #
-##################################
+set -eu
+#######################################
+### Server info Bash script for Rhel###
+### Written by Yogindra Karemorray ####
+#######################################
+
 # Function to display OS release information
 get_os_release() {
     echo "Operating System Release Information:"
@@ -40,8 +41,6 @@ list_cronjobs() {
     echo "----------------------------"
 }
 
-
-
 # Function to
 #list_files_in_root_dir() {
 #    echo "List of files on the System:"
@@ -52,7 +51,6 @@ list_cronjobs() {
 #    echo "----------------------------"
 #}
 
-
 # Function to list files in the root directory
 list_files_in_root_dir() {
     echo "List of files in the root directory:"
@@ -62,9 +60,9 @@ list_files_in_root_dir() {
     echo "----------------------------"
 }
 
-
-
 # Main script execution
 #get_os_release
 #list_users
 #home_dir_contents
+echo $?
+
